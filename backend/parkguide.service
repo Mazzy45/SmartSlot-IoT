@@ -1,11 +1,11 @@
 [Unit]
-Description=ParkGuide backend (MQTT ingestion + FastAPI)
+Description=SmartSlot backend (MQTT ingestion + FastAPI)
 After=network-online.target mosquitto.service mongod.service
 Wants=network-online.target
 
 [Service]
 User=REPLACE_WITH_YOUR_VM_USERNAME
-WorkingDirectory=/home/REPLACE_WITH_YOUR_VM_USERNAME/ParkGuide-IoT/backend
+WorkingDirectory=/home/REPLACE_WITH_YOUR_VM_USERNAME/SmartSlot-IoT/backend
 Environment=MQTT_USER=backend
 Environment=MQTT_PASS=REPLACE_WITH_BACKEND_PASSWORD
 ExecStart=/usr/bin/python3 parkguide_backend.py

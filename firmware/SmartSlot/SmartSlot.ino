@@ -1,5 +1,5 @@
 /*
-  ParkGuide — IoT Smart Parking Guidance & Automated Access Control
+  SmartSlot — IoT Smart Parking Guidance & Automated Access Control (code name: parkguide)
   CPC357 Project | Board: Cytron Maker Feather AIoT S3 (ESP32-S3)
 
   Local control (sensors, LEDs, OLED, barrier) runs without Wi-Fi.

@@ -1,6 +1,6 @@
-firmware/ParkGuide/secrets.h
+**/secrets.h
 __pycache__/
 *.pyc
 .env
-dashboard/parkguide_web/build/
-dashboard/parkguide_web/.dart_tool/
+**/build/
+**/.dart_tool/

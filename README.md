@@ -1,4 +1,6 @@
-# ParkGuide — IoT Smart Parking Guidance and Access Control (CPC357, SDG 11)
+# SmartSlot — IoT Smart Parking Guidance and Access Control (CPC357, SDG 11)
+
+> Internal code name: `parkguide` (MQTT topics, service, database and Mosquitto user keep this name).
 
 A 4-bay miniature car park that senses free bays, guides each arriving car to the emptier zone,
 controls a barrier, and streams everything to a GCP VM for storage, analytics, forecasting and a
@@ -21,9 +23,9 @@ ESP32-S3 (Maker Feather AIoT S3) --MQTT--> Mosquitto (GCP VM) --> Python backend
 ## Repository
 | Folder | Contents |
 | --- | --- |
-| `firmware/ParkGuide/` | ESP32 sketch (dual-core: control on core 1, networking on core 0), `secrets_example.h` |
+| `firmware/SmartSlot/` | ESP32 sketch (dual-core: control on core 1, networking on core 0), `secrets_example.h` |
 | `backend/` | `parkguide_backend.py` (MQTT -> MongoDB + REST API), `analytics.py` (EMA, Holt forecast, hourly profile, utilisation, alerts, experiment), `simulator.py`, Mosquitto config + ACL, systemd unit |
-| `dashboard/parkguide_web/lib/` | Flutter web app: Live tab and Analytics tab |
+| `dashboard/smartslot_web/lib/` | Flutter web app: Live tab and Analytics tab |
 | `docs/` | Wiring diagram, OLED face states (+ preview script), photos, test results |
 
 ## Hardware
@@ -40,7 +42,7 @@ Maker Feather AIoT S3, 6x IR obstacle sensor (4 bays, arrival, clearance), SG90 
    `backend/mosquitto_parkguide.conf` -> `/etc/mosquitto/conf.d/parkguide.conf`, files owned by `mosquitto`.
 4. **Backend:** `MQTT_USER=backend MQTT_PASS=... python3 backend/parkguide_backend.py` (or install `parkguide.service`).
    API docs at `http://<VM IP>:8000/docs`.
-5. **Dashboard:** `flutter create --empty --platforms=web parkguide_web`, `flutter pub add http fl_chart`,
+5. **Dashboard:** `flutter create --empty --platforms=web smartslot_web`, `flutter pub add http fl_chart`,
    copy `lib/`, set `apiBase` in `lib/api.dart`, `flutter run -d chrome --web-port=8080`.
 6. **No hardware yet?** `python3 backend/simulator.py --host <VM IP> --user parkguide --password ...`
 

@@ -1,6 +1,6 @@
 {
-    "name": "parkguide_web",
-    "short_name": "parkguide_web",
+    "name": "smartslot_web",
+    "short_name": "smartslot_web",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
