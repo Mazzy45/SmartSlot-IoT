@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Card with a title, used to frame every block on both pages.
 class SectionCard extends StatelessWidget {
