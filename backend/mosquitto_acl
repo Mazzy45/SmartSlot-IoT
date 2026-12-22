@@ -1,0 +1,11 @@
+# /etc/mosquitto/acl
+# The car park device publishes status/events and listens for commands/config
+user parkguide
+topic write parkguide/status
+topic write parkguide/events
+topic read parkguide/cmd
+topic read parkguide/config
+
+# The backend reads everything and sends commands/config
+user backend
+topic readwrite parkguide/#

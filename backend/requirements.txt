@@ -1,0 +1,7 @@
+# On the GCP VM (Ubuntu) these come from apt, as in Lab 5 and Lab 8:
+#   sudo apt install -y python3-paho-mqtt python3-pymongo python3-fastapi python3-uvicorn
+# Elsewhere: pip install -r requirements.txt
+paho-mqtt>=2.0
+pymongo>=4.6
+fastapi>=0.110
+uvicorn>=0.29
